@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Paper, ballpoint and highlighter. Yellow only ever marks text or progress. */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#e9eef2, #0f151b);
+  --sheet: light-dark(#ffffff, #182129);
+  --ink: light-dark(#16202b, #e7edf2);
+  --pencil: light-dark(#566473, #9aa8b6);
+  --rule: light-dark(#ccd6de, #2d3944);
+  --pen: light-dark(#2342c4, #9db0ff);
+  --on-pen: light-dark(#ffffff, #10183f);
+  --marker: light-dark(#ffe14a, #e9c93a);
+  --redpen: light-dark(#b3261e, #ff9d94);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-pencil: var(--pencil);
+  --color-rule: var(--rule);
+  --color-pen: var(--pen);
+  --color-on-pen: var(--on-pen);
+  --color-marker: var(--marker);
+  --color-redpen: var(--redpen);
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-read: var(--font-serif), Georgia, serif;
+}
+
+@layer base {
+  body { @apply bg-desk font-sans text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+  ::selection { background: var(--marker); color: #16202b; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[0.9375rem] font-semibold transition-colors disabled:opacity-50;
+  }
+  .btn-pen { @apply bg-pen text-on-pen hover:bg-pen/85; }
+  .btn-line { @apply border border-rule bg-sheet hover:border-pencil; }
+  .btn-quiet { @apply px-3 text-pencil hover:text-ink; }
+
+  .field {
+    @apply w-full rounded-md border border-rule bg-sheet px-3 py-2.5 text-base placeholder:text-pencil/80 focus:border-pen focus:outline-none focus:ring-1 focus:ring-pen;
+  }
+
+  .marked {
+    color: #16202b;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 78%;
+    padding: 0 0.12em;
+    box-decoration-break: clone;
+  }
+
+  /* Long-form text written by the backend. */
+  .reading { @apply font-read text-[1.125rem] leading-[1.7] [overflow-wrap:anywhere]; }
+  .reading > * + * { margin-top: 1em; }
+  .reading :is(h1, h2, h3, h4) { @apply font-sans font-bold leading-snug; }
+  .reading :is(h1, h2) { @apply mt-[1.7em] text-[1.375rem]; }
+  .reading :is(h3, h4) { @apply mt-[1.5em] text-[1.125rem]; }
+  .reading > :first-child { margin-top: 0; }
+  .reading ul { @apply list-disc pl-6; }
+  .reading ol { @apply list-decimal pl-6; }
+  .reading li + li { margin-top: 0.4em; }
+  .reading a { @apply text-pen underline underline-offset-3; }
+  .reading blockquote { @apply border-l-2 border-rule pl-4 text-pencil; }
+  .reading code { @apply rounded bg-desk px-1 font-mono text-[0.85em]; }
+  .reading pre { @apply overflow-x-auto rounded-md bg-desk p-4; }
+  .reading pre code { @apply bg-transparent p-0; }
+  .reading .wide { @apply overflow-x-auto; }
+  .reading table { @apply w-full border-collapse font-sans text-[0.9375rem]; }
+  .reading :is(th, td) { @apply border-b border-rule px-3 py-2 text-left align-top; }
+  .reading-small { @apply text-base leading-relaxed; }
+
+  /* Map branches are drawn with borders so they reflow and stay selectable. */
+  .branch { @apply relative ml-3 border-l border-rule pl-5; }
+  .branch > li { @apply relative py-1; }
+  .branch > li::before { content: ""; @apply absolute -left-5 top-[1.35rem] w-4 border-t border-rule; }
+  .branch > li:last-child::after { content: ""; @apply absolute -left-[1.3rem] bottom-0 top-[1.4rem] w-1 bg-sheet; }
+}
+
+@keyframes stripe { from { translate: -100% 0; } to { translate: 350% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
