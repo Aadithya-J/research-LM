@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: researchlm-backend-config
+  namespace: researchlm
+data:
+  APP_PORT: "8081"
+  APP_ALLOWED_ORIGINS: "http://localhost:3000"
+  SPRING_PROFILES_ACTIVE: "prod"
+  DATABASE_URL: "jdbc:postgresql://postgres.researchlm.svc.cluster.local:5432/researchlm"
+  POSTGRES_USER: "researchlm"
+  CLIENT_STATUS_SYNC_ENABLED: "true"
+  CLIENT_DATABASE_URL: "jdbc:postgresql://postgres.researchlm.svc.cluster.local:5432/researchlm_client"
+  CLIENT_DATABASE_USERNAME: "researchlm"
+  REDIS_HOST: "redis.researchlm.svc.cluster.local"
+  REDIS_PORT: "6379"
+  KAFKA_BOOTSTRAP_SERVERS: "kafka.researchlm.svc.cluster.local:9092"
+  QDRANT_URL: "http://qdrant.researchlm.svc.cluster.local:6333"
+  MINIO_ENDPOINT: "http://minio.researchlm.svc.cluster.local:9000"
+  MINIO_BUCKET: "researchlm-files"
+  KAFKA_TOPIC_WORKFLOW_EVENTS: "workflow.events"
+  OPENROUTER_MODEL: "openrouter/free"
+  OPENROUTER_BASE_URL: "https://openrouter.ai/api/v1"
+  OPENROUTER_SITE_URL: "http://localhost:3000"
+  OPENROUTER_APP_NAME: "ResearchLM"
+  GEMINI_MODEL: "gemini-3.5-flash"
+  GEMINI_BASE_URL: "https://generativelanguage.googleapis.com/v1beta"
+  NOTEBOOK_CACHE_TTL_MINUTES: "10"
+  RATE_LIMIT_REQUESTS_PER_MINUTE: "120"

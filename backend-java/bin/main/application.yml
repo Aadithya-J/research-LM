@@ -1,0 +1,149 @@
+server:
+  port: ${APP_PORT:8081}
+
+spring:
+  application:
+    name: researchlm-backend
+
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.qdrant.autoconfigure.QdrantVectorStoreAutoConfiguration
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/researchlm}
+    username: ${POSTGRES_USER:researchlm}
+    password: ${POSTGRES_PASSWORD:researchlm}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 100
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  cache:
+    type: redis
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: researchlm-backend
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  threads:
+    virtual:
+      enabled: true
+
+  ai:
+    vectorstore:
+      qdrant:
+        url: ${QDRANT_URL:http://localhost:6333}
+        api-key: ${QDRANT_API_KEY:}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+springdoc:
+  api-docs:
+    path: /api/docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  internal-api-key: ${BACKEND_API_KEY:}
+  web:
+    allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:3000}
+  client-sync:
+    enabled: ${CLIENT_STATUS_SYNC_ENABLED:false}
+    database-url: ${CLIENT_DATABASE_URL:}
+    database-username: ${CLIENT_DATABASE_USERNAME:${POSTGRES_USER:researchlm}}
+    database-password: ${CLIENT_DATABASE_PASSWORD:${POSTGRES_PASSWORD:researchlm}}
+    reconcile-delay-ms: ${CLIENT_STATUS_RECONCILE_DELAY_MS:10000}
+  cache:
+    notebook-ttl-minutes: ${NOTEBOOK_CACHE_TTL_MINUTES:10}
+  research:
+    qdrant:
+      enabled: ${QDRANT_ENABLED:true}
+      url: ${QDRANT_URL:http://localhost:6333}
+      api-key: ${QDRANT_API_KEY:}
+      collection: ${QDRANT_COLLECTION:notebook_sources}
+      top-k: ${QDRANT_TOP_K:8}
+    embeddings:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+      dimensions: ${OPENAI_EMBEDDING_DIMENSIONS:1536}
+    search:
+      brave-api-key: ${BRAVE_SEARCH_API_KEY:}
+      serp-api-key: ${SERPAPI_API_KEY:}
+      max-results: ${SEARCH_MAX_RESULTS:8}
+  storage:
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      public-url: ${MINIO_PUBLIC_URL:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${MINIO_SECRET_KEY:minioadmin}
+      bucket: ${MINIO_BUCKET:researchlm-files}
+  tts:
+    provider: ${TTS_PROVIDER:auto}
+    lemonfox-api-key: ${LEMONFOX_API_KEY:}
+    lemonfox-url: ${LEMONFOX_API_URL:https://api.lemonfox.ai/v1/audio/speech}
+    local-command: ${TTS_LOCAL_COMMAND:espeak-ng}
+    local-voice: ${TTS_LOCAL_VOICE:en-us}
+  kafka:
+    realtime-group: ${KAFKA_REALTIME_GROUP:researchlm-workflow-realtime-${HOSTNAME:local}}
+    topics:
+      workflow-events: ${KAFKA_TOPIC_WORKFLOW_EVENTS:workflow.events}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-token-minutes: ${JWT_ACCESS_TOKEN_MINUTES:30}
+  refresh:
+    refresh-token-days: ${JWT_REFRESH_TOKEN_DAYS:14}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_REQUESTS_PER_MINUTE:120}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN

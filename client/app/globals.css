@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+:root {
+  --radius: 1rem;
+  --background: 225 35% 7%;
+  --foreground: 210 40% 96%;
+  --card: 224 31% 11%;
+  --card-foreground: 210 40% 96%;
+  --popover: 224 31% 11%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 161 78% 55%;
+  --primary-foreground: 225 35% 7%;
+  --secondary: 224 26% 16%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 224 26% 14%;
+  --muted-foreground: 218 16% 65%;
+  --accent: 265 84% 73%;
+  --accent-foreground: 225 35% 7%;
+  --destructive: 0 84% 65%;
+  --destructive-foreground: 210 40% 96%;
+  --border: 220 22% 20%;
+  --input: 220 22% 20%;
+  --ring: 161 78% 55%;
+  --font-ui: "Avenir Next", "Inter", ui-sans-serif;
+}
+
+.dark {
+  --background: 225 35% 7%;
+  --foreground: 210 40% 96%;
+  --card: 224 31% 11%;
+  --card-foreground: 210 40% 96%;
+  --popover: 224 31% 11%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 161 78% 55%;
+  --primary-foreground: 225 35% 7%;
+  --secondary: 224 26% 16%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 224 26% 14%;
+  --muted-foreground: 218 16% 65%;
+  --accent: 265 84% 73%;
+  --accent-foreground: 225 35% 7%;
+  --destructive: 0 84% 65%;
+  --destructive-foreground: 210 40% 96%;
+  --border: 220 22% 20%;
+  --input: 220 22% 20%;
+  --ring: 161 78% 55%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-width: 320px;
+    background-image:
+      radial-gradient(circle at 12% 0%, hsl(161 78% 55% / 0.08), transparent 28rem),
+      radial-gradient(circle at 90% 8%, hsl(265 84% 73% / 0.08), transparent 30rem);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .research-grid {
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
+  }
+
+  .glass-panel {
+    background: linear-gradient(145deg, hsl(var(--card) / 0.94), hsl(224 31% 8% / 0.82));
+    border: 1px solid hsl(var(--foreground) / 0.1);
+    box-shadow: 0 24px 80px hsl(225 35% 3% / 0.35), inset 0 1px hsl(var(--foreground) / 0.08);
+    backdrop-filter: blur(18px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    color: hsl(var(--primary));
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}

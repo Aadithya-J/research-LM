@@ -1,0 +1,5 @@
+.git
+.gradle
+build
+docker-compose.override.yml
+*.log
